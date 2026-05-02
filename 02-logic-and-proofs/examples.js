@@ -80,3 +80,59 @@ console.log(
 console.log(
   "6. 'He is a college student' - Not a proposition (who is 'He'? Not defined)"
 );
+
+// ============================================
+// CONNECTIVE EXAMPLES
+// ============================================
+
+console.log('\n--- Negation Example ---');
+const pValue = true; // p = Today is Friday
+const notPValue = !pValue;
+console.log('p =', pValue);
+console.log('¬p =', notPValue);
+
+console.log('\n--- Conjunction (AND) Example ---');
+const andTable = [
+  { p: true, q: true },
+  { p: true, q: false },
+  { p: false, q: true },
+  { p: false, q: false },
+];
+andTable.forEach((row) => {
+  console.log(`p=${row.p}, q=${row.q} -> p ∧ q =`, row.p && row.q);
+});
+
+console.log('\n--- Disjunction (OR) Example ---');
+andTable.forEach((row) => {
+  console.log(`p=${row.p}, q=${row.q} -> p ∨ q =`, row.p || row.q);
+});
+
+console.log('\n--- Exclusive OR (XOR) Example ---');
+andTable.forEach((row) => {
+  console.log(`p=${row.p}, q=${row.q} -> p ⊕ q =`, row.p !== row.q);
+});
+
+console.log('\n--- Implication (→) Example ---');
+const implicationTable = andTable.map((row) => ({
+  ...row,
+  result: !row.p || row.q,
+}));
+implicationTable.forEach((row) => {
+  console.log(`p=${row.p}, q=${row.q} -> p → q =`, row.result);
+});
+console.log('Note: p → q is false only when p is true and q is false.');
+
+console.log('\n--- Converse, Inverse, Contrapositive Example ---');
+const pSylhet = true;
+const qBangladesh = true;
+const original = !pSylhet || qBangladesh;
+const converse = !qBangladesh || pSylhet;
+const inverse = !pSylhet || !qBangladesh;
+const contrapositive = !!qBangladesh || !pSylhet; // ¬q → ¬p is equivalent to q || ¬p
+console.log('Original (p → q):', original);
+console.log('Converse (q → p):', converse);
+console.log('Inverse (¬p → ¬q):', inverse);
+console.log('Contrapositive (¬q → ¬p):', contrapositive);
+console.log(
+  'The contrapositive is always equivalent to the original implication.'
+);
